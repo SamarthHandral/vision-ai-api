@@ -1,0 +1,16 @@
+venv/
+.armtronix_venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.DS_Store
+
+# model weights
+*.pt
+*.onnx
+
+# IDE
+.vscode/
+.idea/

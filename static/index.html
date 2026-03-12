@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vision AI Platform</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            text-align:center;
+            padding:40px;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:600px;
+            margin:auto;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#333;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            background:#007bff;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        img{
+            margin-top:20px;
+            max-width:100%;
+        }
+
+        pre{
+            text-align:left;
+            background:#222;
+            color:#0f0;
+            padding:10px;
+            border-radius:5px;
+            overflow:auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Vision AI Demo</h1>
+
+<input type="file" id="imageInput">
+
+<br><br>
+
+<select id="feature">
+    <option value="detect">Object Detection</option>
+    <option value="ocr">OCR</option>
+    <option value="color_detect">Color Detection</option>
+    <option value="face_detect">Face Detection</option>
+</select>
+
+<br><br>
+
+<button onclick="runVision()">Run Vision AI</button>
+
+<br><br>
+
+<img id="resultImage">
+
+<h3>Response</h3>
+
+<pre id="resultText"></pre>
+
+</div>
+
+<script>
+
+async function runVision(){
+
+    const fileInput = document.getElementById("imageInput");
+    const feature = document.getElementById("feature").value;
+
+    const file = fileInput.files[0];
+
+    if(!file){
+        alert("Please select an image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/" + feature,{
+        method:"POST",
+        body:formData
+    });
+
+    const data = await response.json();
+
+    console.log(data);
+
+    document.getElementById("resultText").textContent =
+        JSON.stringify(data, null, 2);
+
+    if(data.image){
+        document.getElementById("resultImage").src =
+            "data:image/jpeg;base64," + data.image;
+    }
+
+}
+
+</script>
+
+</body>
+</html>
